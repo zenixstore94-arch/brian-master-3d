@@ -1,0 +1,6 @@
+{
+  "name": "BRAIN MASTER 3D",
+  "description": "A colorful 3D cartoon-style brain puzzle game with 50 tricky levels, drag-and-drop challenges, hidden objects, and an animated brain mascot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

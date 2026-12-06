@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fredoka', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+    --font-body: 'Nunito', ui-rounded, system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body {
+    font-family: var(--font-body);
+    background-color: #eef5ff;
+    color: #1e293b;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile 3D cartoon card surface */
+.card-3d {
+  background: #ffffff;
+  border: 3px solid #dce6f7;
+  box-shadow:
+    0 8px 0 #c9d7ef,
+    0 14px 28px rgba(30, 58, 138, 0.1);
+}
+
+/* 3D sky gradient backdrop */
+.bg-cartoon-sky {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 32%),
+    radial-gradient(circle at 86% 22%, rgba(254, 240, 138, 0.45) 0%, transparent 28%),
+    radial-gradient(circle at 75% 88%, rgba(167, 243, 208, 0.4) 0%, transparent 34%),
+    linear-gradient(180deg, #dff0ff 0%, #f4f8ff 48%, #fff8eb 100%);
+}
+
+/* Gentle floating motion for clouds & mascot */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: wiggle 0.45s ease-in-out;
+}
+
+.animate-shake-x {
+  animation: shakeX 0.4s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-wiggle,
+  .animate-shake-x {
+    animation: none !important;
+  }
+}
+
+/* Safe area support for mobile / APK wrappers */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
